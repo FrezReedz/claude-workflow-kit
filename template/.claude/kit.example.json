@@ -1,0 +1,12 @@
+{
+  "language": "en",
+  "forge": "none",
+  "main_branch": "main",
+  "work_branch": "develop",
+  "protected": [],
+  "test_cmd": "",
+  "lint_cmd": "",
+  "card_required_lines": 80,
+  "max_lines": 300,
+  "push": "ask"
+}

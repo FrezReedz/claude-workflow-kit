@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs the kit's commit gate (tools/kit/commit_gate.py) on the commit message: size rules for
+# protected paths and the lint command. Enabled by `python install.py <project> --git-hooks`.
+root=$(git rev-parse --show-toplevel) || exit 1
+gate="$root/tools/kit/commit_gate.py"
+[ -f "$gate" ] || exit 0
+for py in python3 python; do
+  if "$py" -c "import sys; sys.exit(sys.version_info < (3, 9))" </dev/null >/dev/null 2>&1; then
+    exec "$py" -I "$gate" "$1"
+  fi
+done
+echo "commit-msg: no Python 3.9+ on PATH; the commit gate did not run." >&2
+exit 0
