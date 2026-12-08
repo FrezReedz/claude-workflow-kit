@@ -1,0 +1,2 @@
+# LF everywhere, also on Windows checkouts: the git hook is a shell script and breaks on CRLF.
+* text=auto eol=lf
